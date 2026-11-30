@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <link href="data:," rel="icon"/>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   My Bookings | BusGo
+  </title>
+  <link href="css/style.css?v=final1" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <a class="logo" href="index.html">
+    Bus
+    <span>
+     Go
+    </span>
+   </a>
+   <nav aria-label="Main navigation">
+    <a href="index.html">
+     Home
+    </a>
+    <a href="booking.html">
+     Book a Ticket
+    </a>
+    <a aria-current="page" href="mybookings.html">
+     My Bookings
+    </a>
+    <a href="update.html">
+     Update Booking
+    </a>
+    <a href="cancel.html">
+     Cancel Booking
+    </a>
+    <a href="reports.html">
+     Reports
+    </a>
+   </nav>
+  </header>
+  <main>
+   <section class="panel">
+    <h1>
+     My Bookings
+    </h1>
+    <p class="muted">
+     View all reservations in the system.
+    </p>
+    <button id="refresh">
+     Refresh bookings
+    </button>
+    <div aria-label="Bookings" class="table-wrap" data-mode="view" id="records" role="region">
+    </div>
+    <p id="recordMessage" role="status">
+    </p>
+   </section>
+  </main>
+  <footer>
+   BusGo · Your journey, our responsibility.
+   <br/>
+   <small>
+    © 2026 BusGo
+   </small>
+  </footer>
+  <script defer="" src="js/app.js?v=final1">
+  </script>
+ </body>
+</html>

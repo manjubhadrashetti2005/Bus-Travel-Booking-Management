@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <link href="data:," rel="icon"/>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Update Booking | BusGo
+  </title>
+  <link href="css/style.css?v=final1" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <a class="logo" href="index.html">
+    Bus
+    <span>
+     Go
+    </span>
+   </a>
+   <nav aria-label="Main navigation">
+    <a href="index.html">
+     Home
+    </a>
+    <a href="booking.html">
+     Book a Ticket
+    </a>
+    <a href="mybookings.html">
+     My Bookings
+    </a>
+    <a aria-current="page" href="update.html">
+     Update Booking
+    </a>
+    <a href="cancel.html">
+     Cancel Booking
+    </a>
+    <a href="reports.html">
+     Reports
+    </a>
+   </nav>
+  </header>
+  <main>
+   <section class="panel">
+    <h1>
+     Update Booking
+    </h1>
+    <p class="muted">
+     Select a reservation to change its passenger name or travel date.
+    </p>
+    <button id="refresh">
+     Refresh bookings
+    </button>
+    <div aria-label="Bookings" class="table-wrap" data-mode="edit" id="records" role="region">
+    </div>
+    <p id="recordMessage" role="status">
+    </p>
+   </section>
+   <dialog aria-labelledby="dialogTitle" id="dialog">
+    <form id="dialogForm">
+     <h2 id="dialogTitle">
+     </h2>
+     <dl id="details">
+     </dl>
+     <div hidden="" id="editFields">
+      <label>
+       Passenger name
+       <input id="editName" maxlength="100"/>
+      </label>
+      <label>
+       Travel date
+       <input id="editDate" type="date"/>
+      </label>
+     </div>
+     <p id="dialogMessage" role="alert">
+     </p>
+     <div class="actions">
+      <button class="secondary" id="closeDialog" type="button">
+       Close
+      </button>
+      <button id="confirmDialog">
+       Confirm
+      </button>
+     </div>
+    </form>
+   </dialog>
+  </main>
+  <footer>
+   BusGo · Your journey, our responsibility.
+   <br/>
+   <small>
+    © 2026 BusGo
+   </small>
+  </footer>
+  <script defer="" src="js/app.js?v=final1">
+  </script>
+ </body>
+</html>

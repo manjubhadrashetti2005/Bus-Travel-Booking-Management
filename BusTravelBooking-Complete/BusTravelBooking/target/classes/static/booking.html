@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <link href="data:," rel="icon"/>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Book a Ticket | BusGo
+  </title>
+  <link href="css/style.css?v=final1" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <a class="logo" href="index.html">
+    Bus
+    <span>
+     Go
+    </span>
+   </a>
+   <nav aria-label="Main navigation">
+    <a href="index.html">
+     Home
+    </a>
+    <a aria-current="page" href="booking.html">
+     Book a Ticket
+    </a>
+    <a href="mybookings.html">
+     My Bookings
+    </a>
+    <a href="update.html">
+     Update Booking
+    </a>
+    <a href="cancel.html">
+     Cancel Booking
+    </a>
+    <a href="reports.html">
+     Reports
+    </a>
+   </nav>
+  </header>
+  <main>
+   <section class="panel">
+    <h1>
+     Find your bus
+    </h1>
+    <p class="muted">
+     Choose your route and journey date.
+    </p>
+    <form id="searchForm">
+     <div class="grid">
+      <label>
+       Departure city
+       <input id="source" placeholder="Mangalore" required=""/>
+      </label>
+      <label>
+       Destination city
+       <input id="destination" placeholder="Bangalore" required=""/>
+      </label>
+      <label>
+       Journey date
+       <input id="travelDate" required="" type="date"/>
+      </label>
+     </div>
+     <button>
+      Search buses
+     </button>
+    </form>
+    <p id="searchMessage" role="status">
+    </p>
+    <div class="grid" id="busResults">
+    </div>
+    <section class="subpanel" hidden="" id="seatSection">
+     <h2>
+      Select your seat
+     </h2>
+     <div class="legend">
+      <span class="available">
+       Available
+      </span>
+      <span class="booked">
+       Booked
+      </span>
+      <span class="selected">
+       Selected
+      </span>
+     </div>
+     <p class="front">
+      Front of bus
+     </p>
+     <div class="seats" id="seats">
+     </div>
+     <p id="seatMessage" role="status">
+     </p>
+    </section>
+    <section class="subpanel" hidden="" id="passengerSection">
+     <h2>
+      Passenger details
+     </h2>
+     <form id="bookingForm">
+      <label>
+       Passenger name
+       <input id="passengerName" maxlength="100" required=""/>
+      </label>
+      <p id="summary">
+      </p>
+      <button>
+       Confirm booking
+      </button>
+     </form>
+    </section>
+    <p id="bookingMessage" role="status">
+    </p>
+   </section>
+  </main>
+  <footer>
+   BusGo · Your journey, our responsibility.
+   <br/>
+   <small>
+    © 2026 BusGo
+   </small>
+  </footer>
+  <script defer="" src="js/app.js?v=final1">
+  </script>
+ </body>
+</html>

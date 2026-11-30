@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <link href="data:," rel="icon"/>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Reports | BusGo
+  </title>
+  <link href="css/style.css?v=final1" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <a class="logo" href="index.html">
+    Bus
+    <span>
+     Go
+    </span>
+   </a>
+   <nav aria-label="Main navigation">
+    <a href="index.html">
+     Home
+    </a>
+    <a href="booking.html">
+     Book a Ticket
+    </a>
+    <a href="mybookings.html">
+     My Bookings
+    </a>
+    <a href="update.html">
+     Update Booking
+    </a>
+    <a href="cancel.html">
+     Cancel Booking
+    </a>
+    <a aria-current="page" href="reports.html">
+     Reports
+    </a>
+   </nav>
+  </header>
+  <main>
+   <section class="panel">
+    <h1>
+     Booking reports
+    </h1>
+    <p class="muted">
+     Filter reservation records.
+    </p>
+    <div class="grid">
+     <form class="card" data-report="route">
+      <h2>
+       By route
+      </h2>
+      <label>
+       Source
+       <input name="source" required=""/>
+      </label>
+      <label>
+       Destination
+       <input name="dest" required=""/>
+      </label>
+      <button>
+       Search route
+      </button>
+     </form>
+     <form class="card" data-report="date">
+      <h2>
+       By date
+      </h2>
+      <label>
+       Travel date
+       <input name="travelDate" required="" type="date"/>
+      </label>
+      <button>
+       Search date
+      </button>
+     </form>
+     <form class="card" data-report="passenger">
+      <h2>
+       By passenger
+      </h2>
+      <label>
+       Passenger name
+       <input name="passengerName" required=""/>
+      </label>
+      <button>
+       Search passenger
+      </button>
+     </form>
+    </div>
+    <div aria-label="Report results" class="table-wrap" id="reportResults" role="region">
+    </div>
+   </section>
+  </main>
+  <footer>
+   BusGo · Your journey, our responsibility.
+   <br/>
+   <small>
+    © 2026 BusGo
+   </small>
+  </footer>
+  <script defer="" src="js/app.js?v=final1">
+  </script>
+ </body>
+</html>
