@@ -12,6 +12,12 @@ Cloud Deployment link : bus-travel-booking-management-production.up.railway.app
 
 <img width="1901" height="967" alt="image5" src="https://github.com/user-attachments/assets/3cfad0c1-8aea-409d-8d98-0799e19d4a41" />
 
+
+<img width="1916" height="931" alt="image6" src="https://github.com/user-attachments/assets/407321a0-20e8-4016-afad-af2d3e062ac1" />
+
+
+
+
 Home : https://github.com/manjubhadrashetti2005/Bus-Travel-Booking-Management/blob/main/image1.png
 
 Book a Ticket : https://github.com/manjubhadrashetti2005/Bus-Travel-Booking-Management/blob/main/image2.png
