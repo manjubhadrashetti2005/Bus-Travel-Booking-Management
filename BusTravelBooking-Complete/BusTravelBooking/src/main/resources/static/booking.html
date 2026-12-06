@@ -50,11 +50,23 @@
      <div class="grid">
       <label>
        Departure city
-       <input id="source" placeholder="Mangalore" required=""/>
+	   <input type="text"
+	   id="source"
+	   list="cityList"
+	   placeholder="Enter Source"
+	   autocomplete="off"
+	   oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '')"
+	   required>
       </label>
       <label>
        Destination city
-       <input id="destination" placeholder="Bangalore" required=""/>
+	   <input type="text"
+	   id="destination"
+	   list="cityList"
+	   placeholder="Enter Destination"
+	   autocomplete="off"
+	   oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '')"
+	   required>
       </label>
       <label>
        Journey date
@@ -99,7 +111,11 @@
      <form id="bookingForm">
       <label>
        Passenger name
-       <input id="passengerName" maxlength="100" required=""/>
+	   <input type="text"
+	   id="passengerName"
+	   placeholder="Enter Passenger Name"
+	   oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '')"
+	   required>
       </label>
       <p id="summary">
       </p>
