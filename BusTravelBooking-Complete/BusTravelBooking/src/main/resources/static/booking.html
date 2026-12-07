@@ -1,141 +1,463 @@
+
 <!DOCTYPE html>
 <html lang="en">
- <head>
-  <link href="data:," rel="icon"/>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <title>
-   Book a Ticket | BusGo
-  </title>
-  <link href="css/style.css?v=final1" rel="stylesheet"/>
- </head>
- <body>
-  <header>
-   <a class="logo" href="index.html">
-    Bus
-    <span>
-     Go
-    </span>
-   </a>
-   <nav aria-label="Main navigation">
-    <a href="index.html">
-     Home
-    </a>
-    <a aria-current="page" href="booking.html">
-     Book a Ticket
-    </a>
-    <a href="mybookings.html">
-     My Bookings
-    </a>
-    <a href="update.html">
-     Update Booking
-    </a>
-    <a href="cancel.html">
-     Cancel Booking
-    </a>
-    <a href="reports.html">
-     Reports
-    </a>
-   </nav>
-  </header>
-  <main>
-   <section class="panel">
-    <h1>
-     Find your bus
-    </h1>
-    <p class="muted">
-     Choose your route and journey date.
-    </p>
-    <form id="searchForm">
-     <div class="grid">
-      <label>
-       Departure city
-	   <input type="text"
-	   id="source"
-	   list="cityList"
-	   placeholder="Enter Source"
-	   autocomplete="off"
-	   oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '')"
-	   required>
-      </label>
-      <label>
-       Destination city
-	   <input type="text"
-	   id="destination"
-	   list="cityList"
-	   placeholder="Enter Destination"
-	   autocomplete="off"
-	   oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '')"
-	   required>
-      </label>
-      <label>
-       Journey date
-       <input id="travelDate" required="" type="date"/>
-      </label>
-     </div>
-     <button>
-      Search buses
-     </button>
-    </form>
-    <p id="searchMessage" role="status">
-    </p>
-    <div class="grid" id="busResults">
-    </div>
-    <section class="subpanel" hidden="" id="seatSection">
-     <h2>
-      Select your seat
-     </h2>
-     <div class="legend">
-      <span class="available">
-       Available
-      </span>
-      <span class="booked">
-       Booked
-      </span>
-      <span class="selected">
-       Selected
-      </span>
-     </div>
-     <p class="front">
-      Front of bus
-     </p>
-     <div class="seats" id="seats">
-     </div>
-     <p id="seatMessage" role="status">
-     </p>
-    </section>
-    <section class="subpanel" hidden="" id="passengerSection">
-     <h2>
-      Passenger details
-     </h2>
-     <form id="bookingForm">
-      <label>
-       Passenger name
-	   <input type="text"
-	   id="passengerName"
-	   placeholder="Enter Passenger Name"
-	   oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '')"
-	   required>
-      </label>
-      <p id="summary">
-      </p>
-      <button>
-       Confirm booking
-      </button>
-     </form>
-    </section>
-    <p id="bookingMessage" role="status">
-    </p>
-   </section>
-  </main>
-  <footer>
-   BusGo · Your journey, our responsibility.
-   <br/>
-   <small>
-    © 2026 BusGo
-   </small>
-  </footer>
-  <script defer="" src="js/app.js?v=final1">
-  </script>
- </body>
+
+<head>
+
+    <link href="data:," rel="icon"/>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+    <title>Book a Ticket | BusGo</title>
+
+    <link href="css/style.css?v=final1" rel="stylesheet"/>
+
+    <!-- Autocomplete dropdown styling -->
+    <style>
+
+        .autocomplete-wrapper {
+            position: relative;
+            min-width: 0;
+        }
+
+        .city-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            color: #1e293b;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+            z-index: 1000;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 4px;
+        }
+
+        .city-suggestions[hidden] {
+            display: none !important;
+        }
+
+        .city-option {
+            display: block;
+            width: 100%;
+            padding: 12px 15px;
+            cursor: pointer;
+            background: white;
+            color: #1e293b;
+            border: none;
+            border-bottom: 1px solid #eeeeee;
+            border-radius: 0;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .city-option:hover,
+        .city-option:focus {
+            background: #e8f2ff;
+            color: #1d4ed8;
+        }
+
+        .city-option:last-child {
+            border-bottom: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <a class="logo" href="index.html">
+            Bus<span>Go</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+
+            <a aria-current="page" href="booking.html">
+                Book a Ticket
+            </a>
+
+            <a href="mybookings.html">My Bookings</a>
+
+            <a href="update.html">Update Booking</a>
+
+            <a href="cancel.html">Cancel Booking</a>
+
+            <a href="reports.html">Reports</a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="panel">
+
+            <h1>Find your bus</h1>
+
+            <p class="muted">
+                Choose your route and journey date.
+            </p>
+
+            <form id="searchForm">
+
+                <div class="grid">
+
+                    <!-- Source autocomplete -->
+
+                    <div class="autocomplete-wrapper">
+
+                        <label for="source">
+                            Departure city
+                        </label>
+
+                        <input type="text"
+                               id="source"
+                               placeholder="Enter Source"
+                               autocomplete="off"
+                               pattern="[A-Za-z ]+"
+                               title="Only alphabets and spaces are allowed"
+                               required>
+
+                        <div id="sourceSuggestions"
+                             class="city-suggestions"
+                             hidden>
+                        </div>
+
+                    </div>
+
+                    <!-- Destination autocomplete -->
+
+                    <div class="autocomplete-wrapper">
+
+                        <label for="destination">
+                            Destination city
+                        </label>
+
+                        <input type="text"
+                               id="destination"
+                               placeholder="Enter Destination"
+                               autocomplete="off"
+                               pattern="[A-Za-z ]+"
+                               title="Only alphabets and spaces are allowed"
+                               required>
+
+                        <div id="destinationSuggestions"
+                             class="city-suggestions"
+                             hidden>
+                        </div>
+
+                    </div>
+
+                    <!-- Journey date -->
+
+                    <label>
+
+                        Journey date
+
+                        <input id="travelDate"
+                               required
+                               type="date"/>
+
+                    </label>
+
+                </div>
+
+                <button type="submit">
+                    Search buses
+                </button>
+
+            </form>
+
+            <p id="searchMessage" role="status"></p>
+
+            <div class="grid" id="busResults"></div>
+
+            <!-- Seat selection -->
+
+            <section class="subpanel"
+                     hidden
+                     id="seatSection">
+
+                <h2>Select your seat</h2>
+
+                <div class="legend">
+
+                    <span class="available">
+                        Available
+                    </span>
+
+                    <span class="booked">
+                        Booked
+                    </span>
+
+                    <span class="selected">
+                        Selected
+                    </span>
+
+                </div>
+
+                <p class="front">Front of bus</p>
+
+                <div class="seats" id="seats"></div>
+
+                <p id="seatMessage" role="status"></p>
+
+            </section>
+
+            <!-- Passenger details -->
+
+            <section class="subpanel"
+                     hidden
+                     id="passengerSection">
+
+                <h2>Passenger details</h2>
+
+                <form id="bookingForm">
+
+                    <label>
+
+                        Passenger name
+
+                        <input type="text"
+                               id="passengerName"
+                               placeholder="Enter Passenger Name"
+                               autocomplete="off"
+                               pattern="[A-Za-z ]+"
+                               title="Only alphabets and spaces are allowed"
+                               required>
+
+                    </label>
+
+                    <p id="summary"></p>
+
+                    <button type="submit">
+                        Confirm booking
+                    </button>
+
+                </form>
+
+            </section>
+
+            <p id="bookingMessage" role="status"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        BusGo · Your journey, our responsibility.
+
+        <br/>
+
+        <small>© 2026 BusGo</small>
+
+    </footer>
+
+    <!-- Existing JavaScript file -->
+
+    <script defer src="js/app.js?v=final3"></script>
+
+    <!-- Alphabet validation and city autocomplete -->
+
+    <script>
+
+        (() => {
+
+            // =====================================
+            // ALPHABET-ONLY VALIDATION
+            // =====================================
+
+            const alphabetFields = [
+                "source",
+                "destination",
+                "passengerName"
+            ];
+
+            alphabetFields.forEach(id => {
+
+                const field = document.getElementById(id);
+
+                // Prevent numbers and special characters
+                // before they enter the input field
+
+                field.addEventListener("beforeinput", function(event) {
+
+                    if (
+                        event.cancelable &&
+                        event.inputType.startsWith("insert") &&
+                        event.data !== null &&
+                        /[^a-zA-Z ]/.test(event.data)
+                    ) {
+                        event.preventDefault();
+                    }
+
+                });
+
+                // Remove invalid characters from pasted
+                // or otherwise inserted text
+
+                field.addEventListener("input", function() {
+
+                    this.value = this.value.replace(/[^a-zA-Z ]/g, "");
+
+                }, true);
+
+            });
+
+
+            // =====================================
+            // SOURCE CITIES
+            // =====================================
+
+            const sourceCities = [
+                "Bangalore",
+                "Hubli",
+                "Mangalore"
+            ];
+
+
+            // =====================================
+            // DESTINATION CITIES
+            // =====================================
+
+            const destinationCities = [
+                "Bangalore",
+                "Hubli",
+                "Mangalore",
+                "Udupi"
+            ];
+
+
+            // =====================================
+            // AUTOCOMPLETE FUNCTION
+            // =====================================
+
+            function setupAutocomplete(inputId, suggestionId, cities) {
+
+                const input = document.getElementById(inputId);
+
+                const suggestions =
+                    document.getElementById(suggestionId);
+
+                function showSuggestions() {
+
+                    const enteredText =
+                        input.value.trim().toLowerCase();
+
+                    suggestions.innerHTML = "";
+                    suggestions.hidden = true;
+
+                    if (enteredText === "") {
+                        return;
+                    }
+
+                    // Match only the starting letters
+
+                    const matchingCities = cities.filter(city =>
+                        city.toLowerCase().startsWith(enteredText)
+                    );
+
+                    matchingCities.forEach(city => {
+
+                        const option =
+                            document.createElement("button");
+
+                        option.type = "button";
+                        option.className = "city-option";
+                        option.textContent = city;
+
+                        option.addEventListener("click", function () {
+
+                            input.value = city;
+
+                            suggestions.innerHTML = "";
+                            suggestions.hidden = true;
+
+                            input.dispatchEvent(
+                                new Event("change", { bubbles: true })
+                            );
+
+                        });
+
+                        suggestions.appendChild(option);
+
+                    });
+
+                    suggestions.hidden =
+                        matchingCities.length === 0;
+
+                }
+
+                // Display suggestions while typing
+
+                input.addEventListener("input", showSuggestions);
+
+                // Close dropdown when clicking outside
+
+                document.addEventListener("click", function (event) {
+
+                    if (!input.contains(event.target) &&
+                        !suggestions.contains(event.target)) {
+
+                        suggestions.hidden = true;
+
+                    }
+
+                });
+
+                // Close dropdown using Escape
+
+                input.addEventListener("keydown", function (event) {
+
+                    if (event.key === "Escape") {
+
+                        suggestions.hidden = true;
+
+                    }
+
+                });
+
+                // Close dropdown when searching buses
+
+                input.form.addEventListener("submit", function () {
+
+                    suggestions.hidden = true;
+
+                });
+
+            }
+
+
+            // Enable autocomplete for Source
+
+            setupAutocomplete(
+                "source",
+                "sourceSuggestions",
+                sourceCities
+            );
+
+
+            // Enable autocomplete for Destination
+
+            setupAutocomplete(
+                "destination",
+                "destinationSuggestions",
+                destinationCities
+            );
+
+        })();
+
+    </script>
+
+</body>
+
 </html>

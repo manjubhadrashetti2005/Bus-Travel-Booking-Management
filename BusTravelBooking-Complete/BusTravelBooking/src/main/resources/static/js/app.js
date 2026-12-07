@@ -35,7 +35,31 @@ if($("searchForm")) {
     let bus=null,seat=null,date="",version=0,submitting=false;
     $("travelDate").min=today();
     function reset(){version++;bus=null;seat=null;$("busResults").replaceChildren();$("seatSection").hidden=true;$("passengerSection").hidden=true;msg("searchMessage","");}
-    ["source","destination","travelDate"].forEach(id=>$(id).oninput=reset);
+	// Source and destination: allow only alphabets and spaces
+
+	["source", "destination"].forEach(id => {
+
+	    $(id).oninput = function () {
+
+	        this.value = this.value.replace(/[^a-zA-Z ]/g, "");
+
+	        reset();
+
+	    };
+
+	});
+
+	// Journey date
+
+	$("travelDate").oninput = reset;
+
+	// Passenger name: allow only alphabets and spaces
+
+	$("passengerName").oninput = function () {
+
+	    this.value = this.value.replace(/[^a-zA-Z ]/g, "");
+
+	};
     $("searchForm").onsubmit=async e=>{
         e.preventDefault();reset();msg("bookingMessage","");const token=version;
         const source=val("source"),destination=val("destination");date=val("travelDate");
